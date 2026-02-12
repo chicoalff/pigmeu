@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PIGMEU</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="brand-wrap">
+          <div class="brand">PIGMEU</div>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-item" type="button" data-nav="analytics">
+            <span class="nav-icon"></span>
+            <span>Analytics</span>
+          </button>
+          <button class="nav-item is-active" type="button" data-section="tasks-section" data-nav="tasks">
+            <span class="nav-icon"></span>
+            <span>Tasks</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="content-copilot">
+            <span class="nav-icon"></span>
+            <span>Content Copilot</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="book-review">
+            <span class="nav-icon"></span>
+            <span>Book Review</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="articles">
+            <span class="nav-icon"></span>
+            <span>Articles</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="social-media">
+            <span class="nav-icon"></span>
+            <span>Social media</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="seo-tools">
+            <span class="nav-icon"></span>
+            <span>SEO Tools</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="settings">
+            <span class="nav-icon"></span>
+            <span>Settings</span>
+          </button>
+          <button class="nav-item" type="button" data-section="credentials-section" data-nav="credentials">
+            <span class="nav-icon"></span>
+            <span>Credentials</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="content-schemas">
+            <span class="nav-icon"></span>
+            <span>Content Schemas</span>
+          </button>
+          <button class="nav-item" type="button" data-section="prompts-section" data-nav="prompts">
+            <span class="nav-icon"></span>
+            <span>Prompts</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="logout">
+            <span class="nav-icon"></span>
+            <span>Logout</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <section id="tasks-section" class="section">
+          <div class="module-card">
+            <header class="module-header">
+              <h1>New Task: <strong>Book Review Article</strong></h1>
+            </header>
+            <div class="module-divider"></div>
+
+            <div class="task-grid">
+              <form id="task-form" class="panel form-panel" novalidate>
+                <div class="field">
+                  <label for="title">Book Title *</label>
+                  <input id="title" name="title" />
+                  <p class="field-error" data-field-error="title"></p>
+                </div>
+                <div class="field">
+                  <label for="author_name">Author name *</label>
+                  <input id="author_name" name="author_name" />
+                  <p class="field-error" data-field-error="author_name"></p>
+                </div>
+                <div class="field">
+                  <label for="amazon_url">Amazon Link *</label>
+                  <input id="amazon_url" name="amazon_url" type="url" />
+                  <p class="field-error" data-field-error="amazon_url"></p>
+                </div>
+
+                <div class="field">
+                  <label>Aditional Content Link <span class="optional">(optional)</span></label>
+                  <div id="other-links" class="dynamic-links"></div>
+                  <p class="field-error" data-field-error="other_links"></p>
+                </div>
+
+                <div class="field">
+                  <label for="textual_information">Textual information <span class="optional">(optional)</span></label>
+                  <textarea id="textual_information" name="textual_information" rows="9"></textarea>
+                </div>
+              </form>
+
+              <aside class="panel options-panel">
+                <h2>Options</h2>
+                <div class="field checkbox-field">
+                  <input id="run_immediately" type="checkbox" checked />
+                  <label for="run_immediately">Run immediately</label>
+                </div>
+                <div class="field">
+                  <label for="schedule_execution">Schedule execution</label>
+                  <input id="schedule_execution" type="datetime-local" placeholder="dd/mm/yyyy at hh:mm" disabled />
+                  <p class="field-error" data-field-error="schedule_execution"></p>
+                </div>
+                <div class="field">
+                  <label for="main_category">Main Category</label>
+                  <select id="main_category">
+                    <option value="">Select category</option>
+                    <option value="business">Business</option>
+                    <option value="technology">Technology</option>
+                    <option value="self-help">Self-help</option>
+                    <option value="leadership">Leadership</option>
+                    <option value="marketing">Marketing</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="article_status">Article Status</label>
+                  <div class="inline-select">
+                    <select id="article_status">
+                      <option value="draft">Draft</option>
+                      <option value="ready_for_review">Ready for review</option>
+                      <option value="approved">Approved</option>
+                      <option value="published">Published</option>
+                    </select>
+                    <button type="button" id="add-article-status-btn" class="icon-btn">+</button>
+                  </div>
+                </div>
+                <div class="field checkbox-field">
+                  <input id="user_approval_required" type="checkbox" />
+                  <label for="user_approval_required">User approval required</label>
+                </div>
+                <div class="options-footer">
+                  <button id="create-task-btn" type="button" class="primary-btn">Create Task</button>
+                </div>
+              </aside>
+            </div>
+
+            <div class="panel list-panel">
+              <div class="section-header compact">
+                <h2>Tasks</h2>
+                <div class="inline-controls">
+                  <input id="tasks-search" placeholder="Search title/author" />
+                  <select id="tasks-status-filter">
+                    <option value="">All status</option>
+                    <option value="pending_scrape">pending_scrape</option>
+                    <option value="scraping_amazon">scraping_amazon</option>
+                    <option value="scraping_goodreads">scraping_goodreads</option>
+                    <option value="context_generation">context_generation</option>
+                    <option value="pending_article">pending_article</option>
+                    <option value="article_generated">article_generated</option>
+                    <option value="ready_for_review">ready_for_review</option>
+                    <option value="approved">approved</option>
+                    <option value="published">published</option>
+                    <option value="scraping_failed">scraping_failed</option>
+                  </select>
+                  <button id="refresh-tasks-btn" type="button" class="ghost-btn">Refresh</button>
+                </div>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tasks-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="panel" id="task-detail-panel">
+              <h3>Task Detail</h3>
+              <pre id="task-detail-output">Select a task</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="credentials-section" class="section hidden">
+          <div class="module-card">
+            <header class="module-header">
+              <h1>Credentials</h1>
+              <button id="open-credential-modal-btn" type="button" class="primary-btn">Create Credential</button>
+            </header>
+            <div class="module-divider"></div>
+            <div id="credentials-list" class="stack-list"></div>
+          </div>
+        </section>
+
+        <section id="prompts-section" class="section hidden">
+          <div class="module-card">
+            <header class="module-header">
+              <h1>Prompts</h1>
+              <button id="open-prompt-modal-btn" type="button" class="primary-btn">Create Prompt</button>
+            </header>
+            <div class="module-divider"></div>
+            <div id="prompts-list" class="stack-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="credential-modal" class="modal">
+      <form id="credential-form" class="modal-panel">
+        <div class="modal-header">
+          <h3 id="credential-modal-title">Add new credential</h3>
+          <div class="modal-actions">
+            <button type="submit" class="primary-btn">Save</button>
+            <button type="button" class="ghost-btn" data-close="credential-modal">Close</button>
+          </div>
+        </div>
+        <div class="module-divider"></div>
+
+        <input type="hidden" id="credential_id" />
+        <div class="field">
+          <label for="credential_service">Service</label>
+          <select id="credential_service" required>
+            <option value="openai">OpenAI</option>
+            <option value="mistral">Mistral</option>
+            <option value="groq">Groq</option>
+            <option value="wordpress">WordPress</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="credential_name">Credential Name</label>
+          <input id="credential_name" required />
+        </div>
+        <div class="field">
+          <label for="credential_secret">API Key *</label>
+          <input id="credential_secret" required />
+        </div>
+        <div class="field">
+          <label for="credential_username">Username/email</label>
+          <input id="credential_username" />
+        </div>
+        <div class="field checkbox-field">
+          <input id="credential_active" type="checkbox" checked />
+          <label for="credential_active">Active</label>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="prompt-modal" class="modal">
+      <form id="prompt-form" class="modal-panel">
+        <div class="modal-header">
+          <h3 id="prompt-modal-title">Add/Edit Prompt</h3>
+          <div class="modal-actions">
+            <button type="submit" class="primary-btn">Save</button>
+            <button type="button" class="ghost-btn" data-close="prompt-modal">Close</button>
+          </div>
+        </div>
+        <div class="module-divider"></div>
+
+        <input type="hidden" id="prompt_id" />
+        <input type="hidden" id="prompt_purpose" value="article" />
+        <div class="field">
+          <label for="prompt_name">Prompt name</label>
+          <input id="prompt_name" required />
+        </div>
+        <div class="field">
+          <label for="prompt_short_description">Short discription</label>
+          <input id="prompt_short_description" />
+        </div>
+        <div class="field">
+          <label for="prompt_system_prompt">System Prompt</label>
+          <textarea id="prompt_system_prompt" rows="6" required></textarea>
+        </div>
+        <div class="field">
+          <label for="prompt_user_prompt">User Prompt</label>
+          <textarea id="prompt_user_prompt" rows="6" required></textarea>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast hidden"></div>
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>

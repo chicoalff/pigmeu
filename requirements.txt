@@ -1,0 +1,16 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.5
+pydantic-settings==2.7.1
+motor==3.6.0
+pymongo==4.9.2
+celery==5.4.0
+redis==5.2.1
+httpx==0.28.1
+requests==2.32.3
+beautifulsoup4==4.12.3
+markdown==3.7
+python-dateutil==2.9.0.post0
+cryptography==44.0.0
+pytest==8.3.4
+pytest-asyncio==0.24.0
